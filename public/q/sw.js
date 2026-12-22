@@ -1,5 +1,5 @@
 /* 한 번 연 다음에는 인터넷이 끊겨도 열리게 해요. 인터넷이 되면 언제나 새 판을 먼저 받아요. */
-const V='q-a94a632317', FILES=['/q','/q/app.webmanifest','/q/icon-192.png'];
+const V='q-2fd8e6e351', FILES=['/q','/q/app.webmanifest','/q/icon-192.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('q-')&&x!==V&&x!=='q-font').map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
 self.addEventListener('fetch',e=>{ const r=e.request, u=new URL(r.url); if(r.method!=='GET') return;
